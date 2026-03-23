@@ -33,9 +33,9 @@ function relativeTimeFormatter(number, withoutSuffix, key, isFuture) {
   const words = (isFuture && !withoutSuffix) ? future : past
   const result = words[key]
   if (number < 10) {
-    return result.replace('%d', words.numbers[number])
+    return result.replace(words.numbers[number], '%d')
   }
-  return result.replace('%d', number)
+  return result.replace(number, '%d')
 }
 
 const locale = {
