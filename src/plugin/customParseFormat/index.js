@@ -152,26 +152,13 @@ function makeParser(format) {
     const parseTo = expressions[token]
     const regex = parseTo && parseTo[0]
     const parser = parseTo && parseTo[1]
-    if (parser) {
-      array[i] = { regex, parser }
-    } else {
-      array[i] = token.replace(/^\[|\]$/g, '')
-    }
+    
   }
   return function (input) {
     const time = {}
     for (let i = 0, start = 0; i < length; i += 1) {
       const token = array[i]
-      if (typeof token === 'string') {
-        start += token.length
-      } else {
-        const { regex, parser } = token
-        const part = input.slice(start)
-        const match = regex.exec(part)
-        const value = match[0]
-        parser.call(time, value)
-        input = input.replace(value, '')
-      }
+      
     }
     correctHours(time)
     return time
