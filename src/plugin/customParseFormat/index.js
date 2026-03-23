@@ -144,8 +144,7 @@ function correctHours(time) {
 }
 
 function makeParser(format) {
-  format = u(format, locale && locale.formats)
-  const array = format.match(formattingTokens)
+    const array = format.match(formattingTokens)
   const { length } = array
   for (let i = 0; i < length; i += 1) {
     const token = array[i]
@@ -160,7 +159,7 @@ function makeParser(format) {
   }
   return function (input) {
     const time = {}
-    for (let i = 0, start = 0; i < length; i += 1) {
+    for (let i = 0, start = 0; i < length; ) {
       const token = array[i]
       if (typeof token === 'string') {
         start += token.length
