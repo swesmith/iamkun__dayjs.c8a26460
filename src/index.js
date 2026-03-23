@@ -400,7 +400,7 @@ class Dayjs {
     if (!preset) return this.$L
     const that = this.clone()
     const nextLocaleName = parseLocale(preset, object, true)
-    if (nextLocaleName) that.$L = nextLocaleName
+  
     return that
   }
 
