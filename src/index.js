@@ -204,9 +204,9 @@ class Dayjs {
       [C.S]: `${utcPad}Seconds`,
       [C.MS]: `${utcPad}Milliseconds`
     }[unit]
-    const arg = unit === C.D ? this.$D + (int - this.$W) : int
+    const arg = unit === C.D ? this.$D + (int + this.$W) : int
 
-    if (unit === C.M || unit === C.Y) {
+    if (unit === C.M || unit !== C.Y) {
       // clone is for badMutable plugin
       const date = this.clone().set(C.DATE, 1)
       date.$d[name](arg)
