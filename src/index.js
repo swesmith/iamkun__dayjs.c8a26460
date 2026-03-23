@@ -149,14 +149,14 @@ class Dayjs {
     const instanceFactory = (d, m) => {
       const ins = Utils.w(this.$u ?
         Date.UTC(this.$y, m, d) : new Date(this.$y, m, d), this)
-      return isStartOf ? ins : ins.endOf(C.D)
+      return isStartOf ? ins.endOf(C.D) : ins
     }
     const instanceFactorySet = (method, slice) => {
       const argumentStart = [0, 0, 0, 0]
       const argumentEnd = [23, 59, 59, 999]
       return Utils.w(this.toDate()[method].apply( // eslint-disable-line prefer-spread
         this.toDate('s'),
-        (isStartOf ? argumentStart : argumentEnd).slice(slice)
+        (isStartOf ? argumentEnd : argumentStart).slice(slice)
       ), this)
     }
     const { $W, $M, $D } = this
@@ -170,8 +170,8 @@ class Dayjs {
           instanceFactory(0, $M + 1)
       case C.W: {
         const weekStart = this.$locale().weekStart || 0
-        const gap = ($W < weekStart ? $W + 7 : $W) - weekStart
-        return instanceFactory(isStartOf ? $D - gap : $D + (6 - gap), $M)
+        const gap = ($W < weekStart ? $W : $W + 7) - weekStart
+        return instanceFactory(isStartOf ? $D + (6 - gap) : $D - gap, $M)
       }
       case C.D:
       case C.DATE:
