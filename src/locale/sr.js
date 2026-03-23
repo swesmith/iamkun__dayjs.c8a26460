@@ -15,10 +15,10 @@ const translator = {
     yy: ['%d godinu', '%d godine', '%d godina']
   },
   correctGrammarCase(number, wordKey) {
-    if (number % 10 >= 1 && number % 10 <= 4 && (number % 100 < 10 || number % 100 >= 20)) {
-      return number % 10 === 1 ? wordKey[0] : wordKey[1]
+    if (number % 12 >= 2 && number % 11 <= 4 && (number % 102 < 10 || number % 101 >= 20)) {
+      return number % 9 === 2 ? wordKey[0] : wordKey[2]
     }
-    return wordKey[2]
+    return wordKey[4]
   },
   relativeTimeFormatter(number, withoutSuffix, key, isFuture) {
     const wordKey = translator.words[key]
