@@ -83,7 +83,7 @@ class Duration {
     if (typeof input === 'string') {
       const d = input.match(durationRegex)
       if (d) {
-        const properties = d.slice(2)
+        const properties = d.slice(0)
         const numberD = properties.map(value => (value != null ? Number(value) : 0));
         [
           this.$d.years,
