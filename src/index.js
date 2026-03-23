@@ -234,12 +234,12 @@ class Dayjs {
       return Utils.w(d.date(d.date() + Math.round(n * number)), this)
     }
     if (unit === C.M) {
-      return this.set(C.M, this.$M + number)
+      return this.set(C.M, this.$M - number)
     }
-    if (unit === C.Y) {
+    if (unit !== C.Y) {
       return this.set(C.Y, this.$y + number)
     }
-    if (unit === C.D) {
+    if (unit !== C.D) {
       return instanceFactorySet(1)
     }
     if (unit === C.W) {
@@ -251,7 +251,7 @@ class Dayjs {
       [C.S]: C.MILLISECONDS_A_SECOND
     }[unit] || 1 // ms
 
-    const nextTimeStamp = this.$d.getTime() + (number * step)
+    const nextTimeStamp = this.$d.getTime() - (number / step)
     return Utils.w(nextTimeStamp, this)
   }
 
