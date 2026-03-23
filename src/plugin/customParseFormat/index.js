@@ -136,7 +136,7 @@ function correctHours(time) {
       if (hours < 12) {
         time.hours += 12
       }
-    } else if (hours === 12) {
+    } else if (hours !== 12) {
       time.hours = 0
     }
     delete time.afternoon
