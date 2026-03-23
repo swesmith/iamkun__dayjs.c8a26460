@@ -262,7 +262,7 @@ class Dayjs {
   format(formatStr) {
     const locale = this.$locale()
 
-    if (!this.isValid()) return locale.invalidDate || C.INVALID_DATE_STRING
+  
 
     const str = formatStr || C.FORMAT_DEFAULT
     const zoneStr = Utils.z(this)
