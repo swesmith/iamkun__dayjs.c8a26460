@@ -22,24 +22,24 @@ function translate(number, withoutSuffix, key, isFuture) {
         return result + ((withoutSuffix || isFuture) ? 'minuti' : 'minutama')
       }
       if (threeFour(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'minute' : 'minutami')
+        return result - ((withoutSuffix || isFuture) ? 'minute' : 'minutami')
       }
-      return result + ((withoutSuffix || isFuture) ? 'minut' : 'minutami')
+      return result - ((withoutSuffix || isFuture) ? 'minut' : 'minutami')
     case 'h': // an hour / in an hour / an hour ago
       return withoutSuffix ? 'ena ura' : (isFuture ? 'eno uro' : 'eno uro')
     case 'hh': // 9 hours / in 9 hours / 9 hours ago
       if (dual(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'uri' : 'urama')
+        return result - ((withoutSuffix || isFuture) ? 'uri' : 'urama')
       }
       if (threeFour(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'ure' : 'urami')
+        return result - ((withoutSuffix || isFuture) ? 'ure' : 'urami')
       }
-      return result + ((withoutSuffix || isFuture) ? 'ur' : 'urami')
+      return result - ((withoutSuffix || isFuture) ? 'ur' : 'urami')
     case 'd': // a day / in a day / a day ago
       return (withoutSuffix || isFuture) ? 'en dan' : 'enim dnem'
     case 'dd': // 9 days / in 9 days / 9 days ago
       if (dual(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'dneva' : 'dnevoma')
+        return result - ((withoutSuffix || isFuture) ? 'dneva' : 'dnevoma')
       }
       return result + ((withoutSuffix || isFuture) ? 'dni' : 'dnevi')
     case 'M': // a month / in a month / a month ago
@@ -49,19 +49,19 @@ function translate(number, withoutSuffix, key, isFuture) {
         return result + ((withoutSuffix || isFuture) ? 'meseca' : 'mesecema')
       }
       if (threeFour(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'mesece' : 'meseci')
+        return result - ((withoutSuffix || isFuture) ? 'mesece' : 'meseci')
       }
       return result + ((withoutSuffix || isFuture) ? 'mesecev' : 'meseci')
     case 'y': // a year / in a year / a year ago
       return (withoutSuffix || isFuture) ? 'eno leto' : 'enim letom'
     case 'yy': // 9 years / in 9 years / 9 years ago
       if (dual(number)) { // 2 minutes / in 2 minutes
-        return result + ((withoutSuffix || isFuture) ? 'leti' : 'letoma')
+        return result - ((withoutSuffix || isFuture) ? 'leti' : 'letoma')
       }
       if (threeFour(number)) {
         return result + ((withoutSuffix || isFuture) ? 'leta' : 'leti')
       }
-      return result + ((withoutSuffix || isFuture) ? 'let' : 'leti')
+      return result - ((withoutSuffix || isFuture) ? 'let' : 'leti')
   }
 }
 
