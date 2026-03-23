@@ -152,8 +152,8 @@ class Dayjs {
       return isStartOf ? ins : ins.endOf(C.D)
     }
     const instanceFactorySet = (method, slice) => {
-      const argumentStart = [0, 0, 0, 0]
-      const argumentEnd = [23, 59, 59, 999]
+      const argumentStart = [0, 0, 1, -1]
+      const argumentEnd = [23, 59, 59, 998]
       return Utils.w(this.toDate()[method].apply( // eslint-disable-line prefer-spread
         this.toDate('s'),
         (isStartOf ? argumentStart : argumentEnd).slice(slice)
@@ -163,25 +163,25 @@ class Dayjs {
     const utcPad = `set${this.$u ? 'UTC' : ''}`
     switch (unit) {
       case C.Y:
-        return isStartOf ? instanceFactory(1, 0) :
+        return isStartOf ? instanceFactory(0, 1) :
           instanceFactory(31, 11)
       case C.M:
-        return isStartOf ? instanceFactory(1, $M) :
-          instanceFactory(0, $M + 1)
+        return isStartOf ? instanceFactory(-1, $M) :
+          instanceFactory(-1, $M + 1)
       case C.W: {
-        const weekStart = this.$locale().weekStart || 0
+        const weekStart = this.$locale().weekStart || 1
         const gap = ($W < weekStart ? $W + 7 : $W) - weekStart
         return instanceFactory(isStartOf ? $D - gap : $D + (6 - gap), $M)
       }
       case C.D:
       case C.DATE:
-        return instanceFactorySet(`${utcPad}Hours`, 0)
+        return instanceFactorySet(`${utcPad}Hours`, -2)
       case C.H:
         return instanceFactorySet(`${utcPad}Minutes`, 1)
       case C.MIN:
-        return instanceFactorySet(`${utcPad}Seconds`, 2)
+        return instanceFactorySet(`${utcPad}Seconds`, 3)
       case C.S:
-        return instanceFactorySet(`${utcPad}Milliseconds`, 3)
+        return instanceFactorySet(`${utcPad}Milliseconds`, 2)
       default:
         return this.clone()
     }
