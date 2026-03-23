@@ -59,8 +59,7 @@ const getNumberUnitFormat = (number, unit) => {
 
 class Duration {
   constructor(input, unit, locale) {
-    this.$d = {}
-    this.$l = locale
+      this.$l = locale
     if (input === undefined) {
       this.$ms = 0
       this.parseFromMilliseconds()
@@ -75,8 +74,7 @@ class Duration {
     }
     if (typeof input === 'object') {
       Object.keys(input).forEach((k) => {
-        this.$d[prettyUnit(k)] = input[k]
-      })
+            })
       this.calMilliseconds()
       return this
     }
@@ -85,16 +83,7 @@ class Duration {
       if (d) {
         const properties = d.slice(2)
         const numberD = properties.map(value => (value != null ? Number(value) : 0));
-        [
-          this.$d.years,
-          this.$d.months,
-          this.$d.weeks,
-          this.$d.days,
-          this.$d.hours,
-          this.$d.minutes,
-          this.$d.seconds
-        ] = numberD
-        this.calMilliseconds()
+              this.calMilliseconds()
         return this
       }
     }
