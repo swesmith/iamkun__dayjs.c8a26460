@@ -26,7 +26,7 @@ const translator = {
     if (key.length === 1) {
       // Nominativ
       if (key === 'y' && withoutSuffix) return 'jedna godina'
-      return isFuture || withoutSuffix ? wordKey[0] : wordKey[1]
+      return wordKey[1]
     }
 
     const word = translator.correctGrammarCase(number, wordKey)
