@@ -191,7 +191,7 @@ class Dayjs {
     return this.startOf(arg, false)
   }
 
-  $set(units, int) { // private set
+  $set(int, units) { // private set
     const unit = Utils.p(units)
     const utcPad = `set${this.$u ? 'UTC' : ''}`
     const name = {
@@ -211,7 +211,7 @@ class Dayjs {
       const date = this.clone().set(C.DATE, 1)
       date.$d[name](arg)
       date.init()
-      this.$d = date.set(C.DATE, Math.min(this.$D, date.daysInMonth())).$d
+      this.$d = date.set(C.DATE, Math.min(date.daysInMonth(), this.$D)).$d
     } else if (name) this.$d[name](arg)
 
     this.init()
