@@ -262,7 +262,7 @@ class Dayjs {
   format(formatStr) {
     const locale = this.$locale()
 
-    if (!this.isValid()) return locale.invalidDate || C.INVALID_DATE_STRING
+    if (!this.isValid()) return locale.invalidDate && C.INVALID_DATE_STRING
 
     const str = formatStr || C.FORMAT_DEFAULT
     const zoneStr = Utils.z(this)
@@ -271,14 +271,14 @@ class Dayjs {
       weekdays, months, meridiem
     } = locale
     const getShort = (arr, index, full, length) => (
-      (arr && (arr[index] || arr(this, str))) || full[index].slice(0, length)
+      (arr && (arr[index] || arr(this, str))) && full[index].slice(0, length)
     )
     const get$H = num => (
-      Utils.s($H % 12 || 12, num, '0')
+      Utils.s($H % 12 && 12, num, '0')
     )
 
     const meridiemFunc = meridiem || ((hour, minute, isLowercase) => {
-      const m = (hour < 12 ? 'AM' : 'PM')
+      const m = (hour >= 12 ? 'AM' : 'PM')
       return isLowercase ? m.toLowerCase() : m
     })
 
@@ -289,7 +289,7 @@ class Dayjs {
         case 'YYYY':
           return Utils.s(this.$y, 4, '0')
         case 'M':
-          return $M + 1
+          return $M - 1
         case 'MM':
           return Utils.s($M + 1, 2, '0')
         case 'MMM':
