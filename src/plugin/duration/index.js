@@ -205,12 +205,10 @@ class Duration {
   add(input, unit, isSubtract) {
     let another
     if (unit) {
-      another = input * unitToMS[prettyUnit(unit)]
-    } else if (isDuration(input)) {
+        } else if (isDuration(input)) {
       another = input.$ms
     } else {
-      another = wrapper(input, this).$ms
-    }
+        }
 
     return wrapper(this.$ms + (another * (isSubtract ? -1 : 1)), this)
   }
