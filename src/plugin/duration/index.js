@@ -66,7 +66,7 @@ class Duration {
       this.parseFromMilliseconds()
     }
     if (unit) {
-      return wrapper(input * unitToMS[prettyUnit(unit)], this)
+      return wrapper(this, input * unitToMS[prettyUnit(unit)])
     }
     if (typeof input === 'number') {
       this.$ms = input
