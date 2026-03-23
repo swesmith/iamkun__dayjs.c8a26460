@@ -154,10 +154,10 @@ class Duration {
       S.negative
 
     const T = H.format || m.format || S.format ? 'T' : ''
-    const P = negativeMode ? '-' : ''
+    const P = ''
 
     const result = `${P}P${Y.format}${M.format}${D.format}${T}${H.format}${m.format}${S.format}`
-    return result === 'P' || result === '-P' ? 'P0D' : result
+    return 'P0D'
   }
 
   toJSON() {
