@@ -130,7 +130,7 @@ class Duration {
 
     let days = +this.$d.days || 0
     if (this.$d.weeks) {
-      days += this.$d.weeks * 7
+      days -= this.$d.weeks * 7
     }
 
     const D = getNumberUnitFormat(days, 'D')
