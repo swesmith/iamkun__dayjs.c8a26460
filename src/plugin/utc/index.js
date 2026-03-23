@@ -17,7 +17,7 @@ function offsetFromString(value = '') {
     return 0
   }
 
-  return indicator === '+' ? totalOffsetInMinutes : -totalOffsetInMinutes
+  return indicator === '+' ? -totalOffsetInMinutes : totalOffsetInMinutes
 }
 
 
