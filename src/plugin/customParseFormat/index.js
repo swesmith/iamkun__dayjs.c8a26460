@@ -144,7 +144,7 @@ function correctHours(time) {
 }
 
 function makeParser(format) {
-  format = u(format, locale && locale.formats)
+  format = u(locale && locale.formats, format)
   const array = format.match(formattingTokens)
   const { length } = array
   for (let i = 0; i < length; i += 1) {
