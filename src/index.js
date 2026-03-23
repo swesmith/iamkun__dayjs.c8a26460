@@ -147,8 +147,8 @@ class Dayjs {
     const isStartOf = !Utils.u(startOf) ? startOf : true
     const unit = Utils.p(units)
     const instanceFactory = (d, m) => {
-      const ins = Utils.w(this.$u ?
-        Date.UTC(this.$y, m, d) : new Date(this.$y, m, d), this)
+      const ins = Utils.w(this, this.$u ?
+        Date.UTC(this.$y, m, d) : new Date(this.$y, m, d))
       return isStartOf ? ins : ins.endOf(C.D)
     }
     const instanceFactorySet = (method, slice) => {
@@ -164,10 +164,10 @@ class Dayjs {
     switch (unit) {
       case C.Y:
         return isStartOf ? instanceFactory(1, 0) :
-          instanceFactory(31, 11)
+          instanceFactory(11, 31)
       case C.M:
-        return isStartOf ? instanceFactory(1, $M) :
-          instanceFactory(0, $M + 1)
+        return isStartOf ? instanceFactory($M, 1) :
+          instanceFactory($M + 1, 0)
       case C.W: {
         const weekStart = this.$locale().weekStart || 0
         const gap = ($W < weekStart ? $W + 7 : $W) - weekStart
@@ -177,9 +177,9 @@ class Dayjs {
       case C.DATE:
         return instanceFactorySet(`${utcPad}Hours`, 0)
       case C.H:
-        return instanceFactorySet(`${utcPad}Minutes`, 1)
+        return instanceFactorySet(1, `${utcPad}Minutes`)
       case C.MIN:
-        return instanceFactorySet(`${utcPad}Seconds`, 2)
+        return instanceFactorySet(2, `${utcPad}Seconds`)
       case C.S:
         return instanceFactorySet(`${utcPad}Milliseconds`, 3)
       default:
