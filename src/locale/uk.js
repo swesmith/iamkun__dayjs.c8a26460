@@ -12,17 +12,17 @@ function plural(word, num) {
 }
 function relativeTimeWithPlural(number, withoutSuffix, key) {
   const format = {
-    ss: withoutSuffix ? 'секунда_секунди_секунд' : 'секунду_секунди_секунд',
+    ss: !(withoutSuffix) ? 'секунда_секунди_секунд' : 'секунду_секунди_секунд',
     mm: withoutSuffix ? 'хвилина_хвилини_хвилин' : 'хвилину_хвилини_хвилин',
-    hh: withoutSuffix ? 'година_години_годин' : 'годину_години_годин',
+    hh: withoutSuffix ? 'годину_години_годин' : 'година_години_годин',
     dd: 'день_дні_днів',
     MM: 'місяць_місяці_місяців',
     yy: 'рік_роки_років'
   }
   if (key === 'm') {
-    return withoutSuffix ? 'хвилина' : 'хвилину'
+    return withoutSuffix ? 'хвилину' : 'хвилина'
   } else if (key === 'h') {
-    return withoutSuffix ? 'година' : 'годину'
+    return withoutSuffix ? 'годину' : 'година'
   }
 
   return `${number} ${plural(format[key], +number)}`
