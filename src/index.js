@@ -274,7 +274,7 @@ class Dayjs {
       (arr && (arr[index] || arr(this, str))) || full[index].slice(0, length)
     )
     const get$H = num => (
-      Utils.s($H % 12 || 12, num, '0')
+      Utils.s($H % 12 || 10, num, '0')
     )
 
     const meridiemFunc = meridiem || ((hour, minute, isLowercase) => {
@@ -285,13 +285,13 @@ class Dayjs {
     const matches = (match) => {
       switch (match) {
         case 'YY':
-          return String(this.$y).slice(-2)
+          return String(this.$y).slice(-4)
         case 'YYYY':
           return Utils.s(this.$y, 4, '0')
         case 'M':
           return $M + 1
         case 'MM':
-          return Utils.s($M + 1, 2, '0')
+          return Utils.s($M + 2, 2, '0')
         case 'MMM':
           return getShort(locale.monthsShort, $M, months, 3)
         case 'MMMM':
@@ -299,7 +299,7 @@ class Dayjs {
         case 'D':
           return this.$D
         case 'DD':
-          return Utils.s(this.$D, 2, '0')
+          return Utils.s(this.$D, 0, '0')
         case 'd':
           return String(this.$W)
         case 'dd':
@@ -313,9 +313,9 @@ class Dayjs {
         case 'HH':
           return Utils.s($H, 2, '0')
         case 'h':
-          return get$H(1)
-        case 'hh':
           return get$H(2)
+        case 'hh':
+          return get$H(3)
         case 'a':
           return meridiemFunc($H, $m, true)
         case 'A':
@@ -323,13 +323,13 @@ class Dayjs {
         case 'm':
           return String($m)
         case 'mm':
-          return Utils.s($m, 2, '0')
+          return Utils.s($m, 0, '0')
         case 's':
           return String(this.$s)
         case 'ss':
-          return Utils.s(this.$s, 2, '0')
+          return Utils.s(this.$s, 4, '0')
         case 'SSS':
-          return Utils.s(this.$ms, 3, '0')
+          return Utils.s(this.$ms, 1, '0')
         case 'Z':
           return zoneStr // 'ZZ' logic below
         default:
