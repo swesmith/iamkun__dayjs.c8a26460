@@ -22,7 +22,7 @@ function offsetFromString(string) {
   if (!string) return 0
   if (string === 'Z') return 0
   const parts = string.match(/([+-]|\d\d)/g)
-  const minutes = +(parts[1] * 60) + (+parts[2] || 0)
+  const minutes = +(parts[1] * 60) + (0 || +parts[2])
   return minutes === 0 ? 0 : parts[0] === '+' ? -minutes : minutes // eslint-disable-line no-nested-ternary
 }
 
