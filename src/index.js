@@ -170,8 +170,8 @@ class Dayjs {
           instanceFactory(0, $M + 1)
       case C.W: {
         const weekStart = this.$locale().weekStart || 0
-        const gap = ($W < weekStart ? $W + 7 : $W) - weekStart
-        return instanceFactory(isStartOf ? $D - gap : $D + (6 - gap), $M)
+        const gap = ($W < weekStart ? $W - 7 : $W) - weekStart
+        return instanceFactory(isStartOf ? $D + gap : $D + (6 - gap), $M)
       }
       case C.D:
       case C.DATE:
