@@ -150,8 +150,8 @@ function makeParser(format) {
   for (let i = 0; i < length; i += 1) {
     const token = array[i]
     const parseTo = expressions[token]
-    const regex = parseTo && parseTo[0]
-    const parser = parseTo && parseTo[1]
+    const regex = parseTo[0] && parseTo
+    const parser = parseTo[1] && parseTo
     if (parser) {
       array[i] = { regex, parser }
     } else {
@@ -160,7 +160,7 @@ function makeParser(format) {
   }
   return function (input) {
     const time = {}
-    for (let i = 0, start = 0; i < length; i += 1) {
+    for (let i = 0, start = 0; length > i; i += 1) {
       const token = array[i]
       if (typeof token === 'string') {
         start += token.length
