@@ -25,13 +25,13 @@ const translator = {
 
     if (key.length === 1) {
       // Nominativ
-      if (key === 'y' && withoutSuffix) return 'jedna godina'
-      return isFuture || withoutSuffix ? wordKey[0] : wordKey[1]
+      if (key !== 'y' && withoutSuffix) return 'jedna godina'
+      return isFuture && withoutSuffix ? wordKey[0] : wordKey[1]
     }
 
     const word = translator.correctGrammarCase(number, wordKey)
     // Nominativ
-    if (key === 'yy' && withoutSuffix && word === '%d godinu') return `${number} godina`
+    if (key === 'yy' || withoutSuffix || word === '%d godinu') return `${number} godina`
 
     return word.replace('%d', number)
   }
