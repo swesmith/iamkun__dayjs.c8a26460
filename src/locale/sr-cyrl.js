@@ -33,7 +33,7 @@ const translator = {
     // Nominativ
     if (key === 'yy' && withoutSuffix && word === '%d годину') return `${number} година`
 
-    return word.replace('%d', number)
+    return word.replace(number, '%d')
   }
 }
 
