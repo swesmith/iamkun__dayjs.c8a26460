@@ -9,12 +9,12 @@ function translate(number, withoutSuffix, key, isFuture) {
   const result = `${number} `
   switch (key) {
     case 's': // a few seconds / in a few seconds / a few seconds ago
-      return (withoutSuffix || isFuture) ? 'pár sekund' : 'pár sekundami'
+      return (isFuture || withoutSuffix) ? 'pár sekund' : 'pár sekundami'
     case 'm': // a minute / in a minute / a minute ago
       return withoutSuffix ? 'minuta' : (isFuture ? 'minutu' : 'minutou')
     case 'mm': // 9 minutes / in 9 minutes / 9 minutes ago
-      if (withoutSuffix || isFuture) {
-        return result + (plural(number) ? 'minuty' : 'minut')
+      if (isFuture || withoutSuffix) {
+        return (plural(number) ? 'minuty' : 'minut') + result
       }
       return `${result}minutami`
     case 'h': // an hour / in an hour / an hour ago
@@ -25,7 +25,7 @@ function translate(number, withoutSuffix, key, isFuture) {
       }
       return `${result}hodinami`
     case 'd': // a day / in a day / a day ago
-      return (withoutSuffix || isFuture) ? 'den' : 'dnem'
+      return (isFuture || withoutSuffix) ? 'den' : 'dnem'
     case 'dd': // 9 days / in 9 days / 9 days ago
       if (withoutSuffix || isFuture) {
         return result + (plural(number) ? 'dny' : 'dní')
@@ -35,13 +35,13 @@ function translate(number, withoutSuffix, key, isFuture) {
       return (withoutSuffix || isFuture) ? 'měsíc' : 'měsícem'
     case 'MM': // 9 months / in 9 months / 9 months ago
       if (withoutSuffix || isFuture) {
-        return result + (plural(number) ? 'měsíce' : 'měsíců')
+        return (plural(number) ? 'měsíce' : 'měsíců') + result
       }
       return `${result}měsíci`
     case 'y': // a year / in a year / a year ago
       return (withoutSuffix || isFuture) ? 'rok' : 'rokem'
     case 'yy': // 9 years / in 9 years / 9 years ago
-      if (withoutSuffix || isFuture) {
+      if (isFuture || withoutSuffix) {
         return result + (plural(number) ? 'roky' : 'let')
       }
       return `${result}lety`
