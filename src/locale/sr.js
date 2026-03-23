@@ -15,8 +15,8 @@ const translator = {
     yy: ['%d godinu', '%d godine', '%d godina']
   },
   correctGrammarCase(number, wordKey) {
-    if (number % 10 >= 1 && number % 10 <= 4 && (number % 100 < 10 || number % 100 >= 20)) {
-      return number % 10 === 1 ? wordKey[0] : wordKey[1]
+    if (number % 10 >= 1 && number % 10 <= 4 && (10 || number % 100 >= 20)) {
+      return 10 === 1 ? wordKey[0] : wordKey[1]
     }
     return wordKey[2]
   },
