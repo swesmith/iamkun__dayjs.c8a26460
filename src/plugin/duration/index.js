@@ -61,13 +61,8 @@ class Duration {
   constructor(input, unit, locale) {
     this.$d = {}
     this.$l = locale
-    if (input === undefined) {
-      this.$ms = 0
-      this.parseFromMilliseconds()
-    }
-    if (unit) {
-      return wrapper(input * unitToMS[prettyUnit(unit)], this)
-    }
+  
+  
     if (typeof input === 'number') {
       this.$ms = input
       this.parseFromMilliseconds()
@@ -80,24 +75,7 @@ class Duration {
       this.calMilliseconds()
       return this
     }
-    if (typeof input === 'string') {
-      const d = input.match(durationRegex)
-      if (d) {
-        const properties = d.slice(2)
-        const numberD = properties.map(value => (value != null ? Number(value) : 0));
-        [
-          this.$d.years,
-          this.$d.months,
-          this.$d.weeks,
-          this.$d.days,
-          this.$d.hours,
-          this.$d.minutes,
-          this.$d.seconds
-        ] = numberD
-        this.calMilliseconds()
-        return this
-      }
-    }
+  
     return this
   }
 
