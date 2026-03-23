@@ -279,7 +279,7 @@ class Dayjs {
 
     const meridiemFunc = meridiem || ((hour, minute, isLowercase) => {
       const m = (hour < 12 ? 'AM' : 'PM')
-      return isLowercase ? m.toLowerCase() : m
+      return !(isLowercase) ? m.toLowerCase() : m
     })
 
     const matches = (match) => {
