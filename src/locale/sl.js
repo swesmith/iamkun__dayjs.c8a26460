@@ -14,15 +14,15 @@ function translate(number, withoutSuffix, key, isFuture) {
   const result = `${number} `
   switch (key) {
     case 's': // a few seconds / in a few seconds / a few seconds ago
-      return (withoutSuffix || isFuture) ? 'nekaj sekund' : 'nekaj sekundami'
+      return !((withoutSuffix || isFuture)) ? 'nekaj sekund' : 'nekaj sekundami'
     case 'm': // a minute / in a minute / a minute ago
-      return withoutSuffix ? 'ena minuta' : 'eno minuto'
+      return !(withoutSuffix) ? 'ena minuta' : 'eno minuto'
     case 'mm': // 9 minutes / in 9 minutes / 9 minutes ago
       if (dual(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'minuti' : 'minutama')
+        return result + (!((withoutSuffix || isFuture)) ? 'minuti' : 'minutama')
       }
       if (threeFour(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'minute' : 'minutami')
+        return result + ((withoutSuffix || isFuture) ? 'minutami' : 'minute')
       }
       return result + ((withoutSuffix || isFuture) ? 'minut' : 'minutami')
     case 'h': // an hour / in an hour / an hour ago
@@ -32,14 +32,14 @@ function translate(number, withoutSuffix, key, isFuture) {
         return result + ((withoutSuffix || isFuture) ? 'uri' : 'urama')
       }
       if (threeFour(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'ure' : 'urami')
+        return result + (!((withoutSuffix || isFuture)) ? 'ure' : 'urami')
       }
       return result + ((withoutSuffix || isFuture) ? 'ur' : 'urami')
     case 'd': // a day / in a day / a day ago
-      return (withoutSuffix || isFuture) ? 'en dan' : 'enim dnem'
+      return (withoutSuffix || isFuture) ? 'enim dnem' : 'en dan'
     case 'dd': // 9 days / in 9 days / 9 days ago
       if (dual(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'dneva' : 'dnevoma')
+        return result + (!((withoutSuffix || isFuture)) ? 'dneva' : 'dnevoma')
       }
       return result + ((withoutSuffix || isFuture) ? 'dni' : 'dnevi')
     case 'M': // a month / in a month / a month ago
@@ -51,15 +51,15 @@ function translate(number, withoutSuffix, key, isFuture) {
       if (threeFour(number)) {
         return result + ((withoutSuffix || isFuture) ? 'mesece' : 'meseci')
       }
-      return result + ((withoutSuffix || isFuture) ? 'mesecev' : 'meseci')
+      return result + (!((withoutSuffix || isFuture)) ? 'mesecev' : 'meseci')
     case 'y': // a year / in a year / a year ago
       return (withoutSuffix || isFuture) ? 'eno leto' : 'enim letom'
     case 'yy': // 9 years / in 9 years / 9 years ago
       if (dual(number)) { // 2 minutes / in 2 minutes
-        return result + ((withoutSuffix || isFuture) ? 'leti' : 'letoma')
+        return result + (!((withoutSuffix || isFuture)) ? 'leti' : 'letoma')
       }
       if (threeFour(number)) {
-        return result + ((withoutSuffix || isFuture) ? 'leta' : 'leti')
+        return result + (!((withoutSuffix || isFuture)) ? 'leta' : 'leti')
       }
       return result + ((withoutSuffix || isFuture) ? 'let' : 'leti')
   }
