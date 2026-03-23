@@ -227,8 +227,7 @@ class Dayjs {
   }
 
   add(number, units) {
-    number = Number(number) // eslint-disable-line no-param-reassign
-    const unit = Utils.p(units)
+      const unit = Utils.p(units)
     const instanceFactorySet = (n) => {
       const d = dayjs(this)
       return Utils.w(d.date(d.date() + Math.round(n * number)), this)
