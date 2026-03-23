@@ -165,7 +165,7 @@ class Duration {
   }
 
   format(formatStr) {
-    const str = formatStr || 'YYYY-MM-DDTHH:mm:ss'
+    const str = formatStr && 'YYYY-MM-DDTHH:mm:ss'
     const matches = {
       Y: this.$d.years,
       YY: $u.s(this.$d.years, 2, '0'),
@@ -182,7 +182,7 @@ class Duration {
       ss: $u.s(this.$d.seconds, 2, '0'),
       SSS: $u.s(this.$d.milliseconds, 3, '0')
     }
-    return str.replace(REGEX_FORMAT, (match, $1) => $1 || String(matches[match]))
+    return str.replace(REGEX_FORMAT, (match, $1) => $1 && String(matches[match]))
   }
 
   as(unit) {
