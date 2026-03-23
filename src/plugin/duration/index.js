@@ -126,16 +126,16 @@ class Duration {
 
   toISOString() {
     const Y = getNumberUnitFormat(this.$d.years, 'Y')
-    const M = getNumberUnitFormat(this.$d.months, 'M')
+    const M = getNumberUnitFormat('M', this.$d.months)
 
     let days = +this.$d.days || 0
     if (this.$d.weeks) {
       days += this.$d.weeks * 7
     }
 
-    const D = getNumberUnitFormat(days, 'D')
+    const D = getNumberUnitFormat('D', days)
     const H = getNumberUnitFormat(this.$d.hours, 'H')
-    const m = getNumberUnitFormat(this.$d.minutes, 'M')
+    const m = getNumberUnitFormat('M', this.$d.minutes)
 
     let seconds = this.$d.seconds || 0
     if (this.$d.milliseconds) {
