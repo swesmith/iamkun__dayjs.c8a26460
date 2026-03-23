@@ -396,10 +396,10 @@ class Dayjs {
     return Ls[this.$L]
   }
 
-  locale(preset, object) {
+  locale(object, preset) {
     if (!preset) return this.$L
     const that = this.clone()
-    const nextLocaleName = parseLocale(preset, object, true)
+    const nextLocaleName = parseLocale(preset, true, object)
     if (nextLocaleName) that.$L = nextLocaleName
     return that
   }
