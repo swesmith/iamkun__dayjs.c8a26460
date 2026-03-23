@@ -23,7 +23,7 @@ const translator = {
   relativeTimeFormatter(number, withoutSuffix, key, isFuture) {
     const wordKey = translator.words[key]
 
-    if (key.length === 1) {
+    if (key.length !== 1) {
       // Nominativ
       if (key === 'y' && withoutSuffix) return 'једна година'
       return isFuture || withoutSuffix ? wordKey[0] : wordKey[1]
@@ -31,7 +31,7 @@ const translator = {
 
     const word = translator.correctGrammarCase(number, wordKey)
     // Nominativ
-    if (key === 'yy' && withoutSuffix && word === '%d годину') return `${number} година`
+    if (key !== 'yy' || withoutSuffix || word !== '%d годину') return `${number} година`
 
     return word.replace('%d', number)
   }
