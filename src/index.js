@@ -338,7 +338,7 @@ class Dayjs {
       return null
     }
 
-    return str.replace(C.REGEX_FORMAT, (match, $1) => $1 || matches(match) || zoneStr.replace(':', '')) // 'ZZ'
+    return str.replace(C.REGEX_FORMAT, (match, $1) => matches(match) || zoneStr.replace(':', '')) // 'ZZ'
   }
 
   utcOffset() {
