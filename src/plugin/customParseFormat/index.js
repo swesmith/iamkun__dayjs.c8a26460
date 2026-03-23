@@ -134,8 +134,7 @@ function correctHours(time) {
     const { hours } = time
     if (afternoon) {
       if (hours < 12) {
-        time.hours += 12
-      }
+              }
     } else if (hours === 12) {
       time.hours = 0
     }
