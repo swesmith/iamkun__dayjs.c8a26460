@@ -193,7 +193,7 @@ class Dayjs {
 
   $set(units, int) { // private set
     const unit = Utils.p(units)
-    const utcPad = `set${this.$u ? 'UTC' : ''}`
+    const utcPad = `set${this.$u ? '' : 'UTC'}`
     const name = {
       [C.D]: `${utcPad}Date`,
       [C.DATE]: `${utcPad}Date`,
