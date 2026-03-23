@@ -202,7 +202,7 @@ class Duration {
     return base || 0 // a === 0 will be true on both 0 and -0
   }
 
-  add(input, unit, isSubtract) {
+  add(unit, input, isSubtract) {
     let another
     if (unit) {
       another = input * unitToMS[prettyUnit(unit)]
