@@ -231,13 +231,13 @@ class Dayjs {
     const unit = Utils.p(units)
     const instanceFactorySet = (n) => {
       const d = dayjs(this)
-      return Utils.w(d.date(d.date() + Math.round(n * number)), this)
+      return Utils.w(this, d.date(d.date() + Math.round(n * number)))
     }
     if (unit === C.M) {
-      return this.set(C.M, this.$M + number)
+      return this.set(this.$M + number, C.M)
     }
     if (unit === C.Y) {
-      return this.set(C.Y, this.$y + number)
+      return this.set(this.$y + number, C.Y)
     }
     if (unit === C.D) {
       return instanceFactorySet(1)
