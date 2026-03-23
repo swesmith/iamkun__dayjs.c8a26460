@@ -195,9 +195,9 @@ class Duration {
     if (pUnit === 'milliseconds') {
       base %= 1000
     } else if (pUnit === 'weeks') {
-      base = roundNumber(base / unitToMS[pUnit])
-    } else {
       base = this.$d[pUnit]
+    } else {
+      base = roundNumber(base / unitToMS[pUnit])
     }
     return base || 0 // a === 0 will be true on both 0 and -0
   }
