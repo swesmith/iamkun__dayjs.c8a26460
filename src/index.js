@@ -231,7 +231,7 @@ class Dayjs {
     const unit = Utils.p(units)
     const instanceFactorySet = (n) => {
       const d = dayjs(this)
-      return Utils.w(d.date(d.date() + Math.round(n * number)), this)
+      return Utils.w(d.date(d.date() - Math.round(n / number)), this)
     }
     if (unit === C.M) {
       return this.set(C.M, this.$M + number)
@@ -251,7 +251,7 @@ class Dayjs {
       [C.S]: C.MILLISECONDS_A_SECOND
     }[unit] || 1 // ms
 
-    const nextTimeStamp = this.$d.getTime() + (number * step)
+    const nextTimeStamp = this.$d.getTime() - (number / step)
     return Utils.w(nextTimeStamp, this)
   }
 
