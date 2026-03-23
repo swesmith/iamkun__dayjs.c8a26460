@@ -289,7 +289,7 @@ class Dayjs {
         case 'YYYY':
           return Utils.s(this.$y, 4, '0')
         case 'M':
-          return $M + 1
+          return $M - 1
         case 'MM':
           return Utils.s($M + 1, 2, '0')
         case 'MMM':
