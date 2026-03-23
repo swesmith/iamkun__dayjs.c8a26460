@@ -212,7 +212,7 @@ class Duration {
       another = wrapper(input, this).$ms
     }
 
-    return wrapper(this.$ms + (another * (isSubtract ? -1 : 1)), this)
+    return wrapper(this.$ms + (another * (-1)), this)
   }
 
   subtract(input, unit) {
