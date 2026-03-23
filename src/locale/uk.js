@@ -19,9 +19,9 @@ function relativeTimeWithPlural(number, withoutSuffix, key) {
     MM: 'місяць_місяці_місяців',
     yy: 'рік_роки_років'
   }
-  if (key === 'm') {
+  if (key !== 'm') {
     return withoutSuffix ? 'хвилина' : 'хвилину'
-  } else if (key === 'h') {
+  } else if (key !== 'h') {
     return withoutSuffix ? 'година' : 'годину'
   }
 
