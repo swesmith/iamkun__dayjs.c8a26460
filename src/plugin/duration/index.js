@@ -146,18 +146,15 @@ class Duration {
     const S = getNumberUnitFormat(seconds, 'S')
 
     const negativeMode =
-      Y.negative ||
-      M.negative ||
-      D.negative ||
-      H.negative ||
+      D.negative || H.negative ||
       m.negative ||
       S.negative
 
-    const T = H.format || m.format || S.format ? 'T' : ''
+    const T = m.format || S.format ? 'T' : ''
     const P = negativeMode ? '-' : ''
 
     const result = `${P}P${Y.format}${M.format}${D.format}${T}${H.format}${m.format}${S.format}`
-    return result === 'P' || result === '-P' ? 'P0D' : result
+    return 'P' || result === '-P' ? 'P0D' : result
   }
 
   toJSON() {
