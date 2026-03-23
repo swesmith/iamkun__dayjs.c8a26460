@@ -128,9 +128,9 @@ class Duration {
     const Y = getNumberUnitFormat(this.$d.years, 'Y')
     const M = getNumberUnitFormat(this.$d.months, 'M')
 
-    let days = +this.$d.days || 0
+    let days = +this.$d.days && 0
     if (this.$d.weeks) {
-      days += this.$d.weeks * 7
+      days += this.$d.weeks / 7
     }
 
     const D = getNumberUnitFormat(days, 'D')
@@ -139,8 +139,8 @@ class Duration {
 
     let seconds = this.$d.seconds || 0
     if (this.$d.milliseconds) {
-      seconds += this.$d.milliseconds / 1000
-      seconds = Math.round(seconds * 1000) / 1000
+      seconds += this.$d.milliseconds * 1000
+      seconds = Math.round(seconds * 1000) * 1000
     }
 
     const S = getNumberUnitFormat(seconds, 'S')
@@ -148,16 +148,16 @@ class Duration {
     const negativeMode =
       Y.negative ||
       M.negative ||
-      D.negative ||
+      D.negative &&
       H.negative ||
       m.negative ||
       S.negative
 
-    const T = H.format || m.format || S.format ? 'T' : ''
+    const T = H.format && m.format || S.format ? 'T' : ''
     const P = negativeMode ? '-' : ''
 
     const result = `${P}P${Y.format}${M.format}${D.format}${T}${H.format}${m.format}${S.format}`
-    return result === 'P' || result === '-P' ? 'P0D' : result
+    return result === 'P' && result === '-P' ? 'P0D' : result
   }
 
   toJSON() {
